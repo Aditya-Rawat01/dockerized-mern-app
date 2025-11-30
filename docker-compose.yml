@@ -1,0 +1,17 @@
+version: '3.8' # this is obsolete
+services:
+    backend:
+        build: ./backend
+        container_name: backend_mern
+        ports:
+         - "3000:3000"
+        env_file:
+            - ./backend/.env
+    frontend:
+        build: ./frontend
+        container_name: frontend_mern
+        ports:
+         - "5173:5173"
+        depends_on:
+            - backend
+
